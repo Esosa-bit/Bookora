@@ -30,7 +30,7 @@ export const fetchOverview = () => get<Overview>('/overview');
 export const fetchReports = (days: number) => get<ReportData>('/reports', { days });
 
 // ----- people -----
-export const fetchUsers = (kind: 'customers' | 'businesses', p: ListParams) => paged<AdminUser>(`/${kind}`, 'users', p);
+export const fetchUsers = (kind: 'customers' | 'businesses', p: ListParams) => paged<AdminUser>(`/${kind}`, 'users', { ...p });
 export const suspendUser = (id: string, reason: string) => post(`/users/${id}/suspend`, { reason: reason || undefined });
 export const reactivateUser = (id: string) => post(`/users/${id}/reactivate`);
 export const suspendVerification = (businessId: string) => post(`/businesses/${businessId}/verification-suspend`);
@@ -38,8 +38,8 @@ export const resetVerification = (businessId: string) => post(`/businesses/${bus
 export const assignPlan = (businessId: string, planId: number) => post(`/businesses/${businessId}/plan`, { planId });
 
 // ----- records -----
-export const fetchBookings = (p: ListParams) => paged<AdminBooking>('/bookings', 'bookings', p);
-export const fetchQuotations = (p: ListParams) => paged<AdminQuotation>('/quotations', 'quotations', p);
+export const fetchBookings = (p: ListParams) => paged<AdminBooking>('/bookings', 'bookings', { ...p });
+export const fetchQuotations = (p: ListParams) => paged<AdminQuotation>('/quotations', 'quotations', { ...p });
 
 // ----- catalogue -----
 export const fetchCatalogAdmin = async () => (await get<{ categories: AdminCategory[] }>('/catalog')).categories;
@@ -79,7 +79,7 @@ export const createFeatured = (input: { businessId: string; startsOn: string; en
 export const deleteFeatured = (id: string) => del(`/featured/${id}`);
 
 // ----- support and activity -----
-export const fetchTickets = (p: ListParams) => paged<Ticket>('/support', 'tickets', p);
+export const fetchTickets = (p: ListParams) => paged<Ticket>('/support', 'tickets', { ...p });
 export const fetchTicketAdmin = (id: string) => get<{ ticket: Ticket; messages: TicketMessage[] }>(`/support/${id}`);
 export const replyToTicket = (id: string, body: string) => post(`/support/${id}/messages`, { body });
 export const setTicketStatus = (id: string, status: string) => put(`/support/${id}/status`, { status });
