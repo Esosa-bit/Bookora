@@ -11,9 +11,9 @@ import { useCatalog } from '@/hooks/useCatalog';
 const categoryVisuals: Record<string, string> = {
   'nail-techs': '/images/nail-techs.jpg',
 
-  'wig-stylists': '/images/wig-stylists.jpg',
+  'hair-stylists': '/images/hair-stylists.jpg',
 
-  'lash-artists': '/images/lash-artists.jpg',
+  'lash-artists': '/images/lash-artist.jpg',
 
   'makeup-artists': '/images/makeup-artists.jpg',
 
