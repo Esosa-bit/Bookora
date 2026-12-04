@@ -1,0 +1,185 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-50: #f8f1ef;
+  --color-brand-100: #efe0dc;
+  --color-brand-200: #dec2bb;
+  --color-brand-500: #9e5365;
+  --color-brand-600: #84384f;
+  --color-brand-700: #6c263f;
+  --color-brand-800: #451b2d;
+  --color-brand-900: #21131b;
+  --color-accent-500: #c4a477;
+  --color-accent-600: #a9875d;
+  --font-sans: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+:root { color-scheme: light; }
+html { scroll-behavior: smooth; }
+body { @apply bg-white text-slate-800 antialiased; margin: 0; }
+a { text-decoration: none; }
+button, input { font: inherit; }
+
+.bookora-header {
+  position: sticky; top: 0; z-index: 40; background: rgba(255,252,249,.94);
+  backdrop-filter: blur(18px); border-bottom: 1px solid rgba(90,50,50,.09);
+}
+.bookora-header-inner { max-width: 1440px; min-height: 82px; margin: auto; padding: 0 5.2%;
+  display: flex; align-items: center; justify-content: space-between; gap: 28px; }
+.bookora-brand { display: inline-flex; align-items: center; gap: 10px; color: #24151c; flex-shrink: 0; }
+.bookora-brand-mark { color: #a92e57; display: grid; place-items: center; }
+.bookora-brand b { display: block; font-family: Georgia,serif; font-size: 27px; line-height: 1; letter-spacing: -.8px; }
+.bookora-brand small { display: block; font-size: 10px; letter-spacing: .3px; margin-top: 4px; color: #6f5960; }
+.bookora-nav { display: flex; align-items: center; gap: clamp(18px,3vw,42px); }
+.bookora-nav a { color: #34252b; font-size: 14px; font-weight: 650; transition: color .2s; }
+.bookora-nav a:hover { color: #a92e57; }
+.bookora-auth-actions { display: flex; align-items: center; gap: 12px; }
+.bookora-login-link { color: #38242d; font-weight: 650; font-size: 14px; border: 1px solid #b7a4a4; border-radius: 999px; padding: 10px 22px; }
+.bookora-register-link { background: #8d2448; color: white; font-weight: 700; font-size: 14px; border-radius: 999px; padding: 11px 23px; }
+.bookora-register-link:hover,.bookora-primary-btn:hover { background: #6f1d39; transform: translateY(-2px); }
+.bookora-mobile-toggle { display: none; background: none; border: 0; color: #3a202b; }
+
+.bookora-hero { position: relative; overflow: hidden; background: linear-gradient(108deg,#f4e8e5 0%,#f8f1ec 48%,#34232b 100%); }
+.bookora-hero-inner { max-width: 1440px; min-height: 550px; margin: auto; padding: 56px 5.2% 68px; display: grid; grid-template-columns: 1fr 1fr; align-items: center; position: relative; z-index: 2; }
+.bookora-hero-copy { max-width: 630px; position: relative; z-index: 4; padding: 8px 0 16px; }
+.bookora-eyebrow { display: inline-flex; align-items: center; gap: 8px; border-radius: 999px; padding: 9px 15px; background: rgba(255,255,255,.62); color: #812442; font-size: 11px; font-weight: 800; letter-spacing: 1.1px; }
+.bookora-hero h1 { margin: 24px 0 17px; color: #201820; font-size: clamp(44px,5vw,69px); line-height: .99; letter-spacing: -3.4px; font-weight: 800; }
+.bookora-hero h1 em { display: inline-block; color: #922c50; font-family: Georgia,serif; font-size: 1.14em; font-weight: 500; letter-spacing: -2px; }
+.bookora-hero-copy > p { max-width: 520px; color: #51434a; font-size: 17px; line-height: 1.65; margin: 0; }
+.bookora-hero-actions { display: flex; align-items: center; gap: 24px; margin-top: 27px; }
+.bookora-primary-btn { display: inline-flex; align-items: center; gap: 12px; padding: 15px 24px; color: white; background: #922b50; border-radius: 999px; font-size: 14px; font-weight: 750; transition: .2s; box-shadow: 0 10px 25px rgba(114,34,66,.16); }
+.bookora-text-btn { display: inline-flex; align-items: center; gap: 10px; color: #382832; font-size: 14px; font-weight: 700; }
+.play-icon { width: 35px; height: 35px; border: 1px solid #a47c86; border-radius: 50%; display: grid; place-items: center; font-size: 11px; color: #8e2d4e; padding-left: 2px; }
+.bookora-search-panel { max-width: 600px; margin-top: 31px; }
+.bookora-search-form { display: flex; align-items: center; gap: 12px; width: 100%; padding: 7px 8px 7px 18px; border: 1px solid rgba(93,55,65,.1); background: rgba(255,255,255,.96); border-radius: 999px; box-shadow: 0 12px 32px rgba(42,24,31,.12); }
+.bookora-search-form > svg { color: #8d747c; flex-shrink: 0; }
+.bookora-search-form input { min-width: 0; flex: 1; outline: none; border: 0; background: transparent; color: #30232a; font-size: 13px; padding: 10px 0; }
+.bookora-search-form input::placeholder { color: #8a7c80; }
+.bookora-search-form button { display: inline-flex; align-items: center; gap: 8px; border: 0; border-radius: 999px; padding: 12px 21px; color: white; background: #8d2448; font-weight: 700; cursor: pointer; transition: .2s; }
+.bookora-search-form button:hover { background: #6f1d39; }
+.bookora-hero-proof { display: flex; flex-wrap: wrap; gap: 22px; margin-top: 19px; color: #69585e; font-size: 12px; font-weight: 650; }
+.bookora-hero-proof span { display: inline-flex; align-items: center; gap: 7px; }
+.bookora-hero-proof svg { color: #8e2d4e; }
+
+.bookora-hero-visual { position: relative; min-height: 480px; height: 100%; display: flex; align-items: center; justify-content: center; }
+.bookora-photo-orbit { position: absolute; width: min(92%,520px); aspect-ratio: 1; border: 1px solid rgba(255,255,255,.55); border-radius: 50%; right: 2%; top: 4%; box-shadow: 0 0 0 26px rgba(255,255,255,.08),0 0 0 54px rgba(255,255,255,.06); }
+.bookora-hero-photo { position: absolute; z-index: 1; height: 118%; width: 90%; max-width: 570px; right: 3%; bottom: -14%; object-fit: cover; object-position: center 25%; border-radius: 48% 48% 0 0 / 38% 38% 0 0; mix-blend-mode: normal; filter: saturate(.94) contrast(1.02); mask-image: linear-gradient(to bottom,#000 0%,#000 82%,transparent 100%); }
+.bookora-photo-note { position: absolute; z-index: 5; right: -1%; top: 27%; color: #fff8f5; font-family: Georgia,serif; font-style: italic; font-size: clamp(24px,2.8vw,36px); line-height: 1.08; transform: rotate(-8deg); text-shadow: 0 2px 12px rgba(30,15,20,.28); }
+.bookora-photo-note span { display: block; }
+.bookora-photo-note b { display: block; color: #d68ca1; font-size: 44px; text-align: right; font-weight: 400; }
+.bookora-floating-tag { position: absolute; z-index: 6; bottom: 8%; left: 3%; display: flex; align-items: center; gap: 9px; padding: 12px 16px; color: #442a35; background: rgba(255,255,255,.9); border: 1px solid rgba(255,255,255,.8); border-radius: 999px; box-shadow: 0 12px 30px rgba(35,19,26,.12); font-size: 12px; font-weight: 700; }
+.bookora-floating-tag svg { color: #9a3656; }
+.section-wrap { max-width: 1440px; margin: 0 auto; padding-left: 5.2%; padding-right: 5.2%; }
+.bookora-categories { padding-top: 39px; padding-bottom: 45px; }
+.section-heading { text-align: center; margin: 0 auto 28px; }
+.section-heading > span { display: inline-block; color: #986b68; font-size: 10px; letter-spacing: 1.7px; font-weight: 800; }
+.section-heading h2 { margin: 8px 0 7px; color: #241a21; font-size: clamp(26px,3vw,35px); letter-spacing: -1.2px; font-weight: 800; }
+.section-heading p { margin: 0; color: #756970; font-size: 14px; }
+.category-rail { display: grid; grid-template-columns: repeat(8,minmax(0,1fr)); gap: 12px; }
+.category-tile { min-height: 158px; padding: 18px 12px 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; position: relative; overflow: hidden; border: 1px solid #eee3df; border-radius: 20px; background: linear-gradient(145deg,#fff 0%,#f8efec 100%); box-shadow: 0 8px 22px rgba(62,39,45,.055); transition: transform .25s,box-shadow .25s,border-color .25s; }
+.category-tile:hover { transform: translateY(-6px); box-shadow: 0 16px 30px rgba(70,35,49,.12); border-color: #d5b5b6; }
+.category-icon { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: #f0dfdd; color: #8c294b; margin-bottom: 12px; }
+.category-tile strong { color: #34252c; font-size: 13px; line-height: 1.25; }
+.category-tile small { display: none; }
+.tile-arrow { position: absolute; top: 10px; right: 10px; color: #a57c83; opacity: 0; transition: opacity .2s; }
+.category-tile:hover .tile-arrow { opacity: 1; }
+.bookora-benefits { max-width: 1320px; margin: 0 auto 55px; padding: 21px 25px; border-radius: 20px; display: grid; grid-template-columns: repeat(4,1fr); background: #f5eae7; }
+.bookora-benefits > div { display: flex; align-items: center; justify-content: center; gap: 13px; padding: 4px 16px; border-right: 1px solid #d8c4c1; }
+.bookora-benefits > div:last-child { border: 0; }
+.bookora-benefits svg { color: #8b2949; width: 29px; height: 29px; flex-shrink: 0; }
+.bookora-benefits b,.bookora-benefits small { display: block; }
+.bookora-benefits b { color: #34252c; font-size: 13px; }
+.bookora-benefits small { color: #78666d; font-size: 11px; margin-top: 3px; }
+.popular-section { padding-top: 4px; padding-bottom: 65px; }
+.popular-grid { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)) 1.3fr; gap: 13px; }
+.popular-card { height: 220px; position: relative; border-radius: 17px; overflow: hidden; background: #38232c; }
+.popular-card img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
+.popular-card:hover img { transform: scale(1.07); }
+.popular-card:after { content:""; position:absolute; inset:25% 0 0; background:linear-gradient(transparent,rgba(23,14,19,.9)); }
+.popular-rating { position: absolute; z-index: 2; top: 11px; right: 11px; display:flex; align-items:center; gap:4px; border-radius:999px; background:rgba(255,255,255,.94); padding:6px 9px; font-size:11px; font-weight:800; color:#4b343c; }
+.popular-rating svg { color:#b58b4b; }
+.popular-overlay { position:absolute; z-index:2; bottom:15px; left:15px; right:12px; color:white; display:flex; flex-direction:column; gap:5px; }
+.popular-overlay b { font-size:14px; }
+.popular-overlay small { font-size:11px; color:#f2e7e7; }
+.popular-overlay > span { display:inline-flex; align-items:center; gap:5px; font-size:11px; font-weight:700; margin-top:4px; color:#f3c6d2; }
+.bookora-book-card { border-radius:17px; background:linear-gradient(145deg,#2a1a23,#55243a); color:white; padding:23px; display:flex; flex-direction:column; justify-content:center; min-height:220px; }
+.bookora-book-card > svg { color:#d6a477; }
+.bookora-book-card h3 { margin:14px 0 6px; font-size:22px; }
+.bookora-book-card p { margin:0; color:#e5d6da; font-size:12px; line-height:1.6; }
+.bookora-book-card a { display:inline-flex; align-items:center; gap:8px; align-self:flex-start; margin-top:17px; border-radius:999px; background:#f4e8e3; color:#4b2335; padding:10px 14px; font-size:12px; font-weight:800; }
+.bookora-how { padding-top: 10px; padding-bottom: 65px; }
+.how-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+.how-grid article { position:relative; border:1px solid #eee4e0; border-radius:20px; padding:26px; background:#fffdfa; }
+.how-grid article > span { position:absolute; right:22px; top:18px; color:#d7c3bf; font-family:Georgia,serif; font-size:32px; }
+.how-grid article > svg { color:#8e2b4b; width:27px; height:27px; }
+.how-grid h3 { margin:16px 0 5px; color:#2f2229; font-size:18px; }
+.how-grid p { margin:0; color:#786a70; font-size:13px; line-height:1.6; }
+.bookora-join { max-width:1320px; margin:0 auto 60px; padding:35px 42px; border-radius:24px; background:linear-gradient(105deg,#f2e5e0,#e7d6d1); display:flex; align-items:center; justify-content:space-between; gap:25px; }
+.bookora-join span { color:#8b2949; font-size:10px; font-weight:850; letter-spacing:1.6px; }
+.bookora-join h2 { color:#291d24; margin:7px 0; font-size:27px; }
+.bookora-join p { margin:0; color:#67565d; font-size:13px; }
+.bookora-join a { display:inline-flex; align-items:center; gap:10px; flex-shrink:0; padding:14px 21px; background:#862444; color:white; border-radius:999px; font-weight:750; font-size:13px; }
+.bookora-footer { background:#21151c; color:#f7eeeb; }
+.bookora-footer-main { max-width:1320px; margin:auto; padding:42px 5.2%; display:grid; grid-template-columns:1fr 2fr 1.2fr; gap:35px; align-items:center; }
+.footer-brand { color:white; }
+.footer-brand small { color:#cdbbc0; }
+.bookora-footer-main p { max-width:500px; margin:0; color:#cdbfc3; font-size:13px; line-height:1.7; }
+.bookora-footer-main > div { display:flex; flex-direction:column; gap:9px; align-items:flex-end; }
+.bookora-footer-main > div a { color:#e9dce0; font-size:12px; }
+.bookora-footer-bottom { border-top:1px solid rgba(255,255,255,.1); text-align:center; padding:15px; color:#c0adb4; font-size:11px; }
+
+@media (max-width: 1100px) {
+  .category-rail { grid-template-columns:repeat(4,minmax(0,1fr)); }
+  .popular-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .bookora-hero-inner { min-height:520px; }
+  .bookora-hero-photo { width:100%; right:-4%; }
+  .bookora-photo-note { right:-2%; }
+  .bookora-benefits { margin-left:5%; margin-right:5%; }
+}
+@media (max-width: 760px) {
+  .bookora-header-inner { min-height:70px; padding:0 5%; gap:12px; }
+  .bookora-brand b { font-size:23px; }
+  .bookora-mobile-toggle { display:block; margin-left:auto; }
+  .bookora-nav { display:none; position:absolute; left:0; right:0; top:70px; padding:18px 5%; background:#fffaf7; border-bottom:1px solid #eadeda; flex-direction:column; align-items:flex-start; gap:18px; box-shadow:0 15px 25px rgba(30,15,20,.08); }
+  .bookora-nav.is-open { display:flex; }
+  .bookora-auth-actions { gap:7px; }
+  .bookora-login-link { padding:8px 12px; font-size:12px; }
+  .bookora-register-link { padding:9px 12px; font-size:12px; }
+  .bookora-auth-actions .bookora-register-link { display:none; }
+  .bookora-hero-inner { display:flex; flex-direction:column; align-items:stretch; padding:40px 5% 50px; gap:12px; }
+  .bookora-hero-copy { max-width:none; }
+  .bookora-hero h1 { font-size:clamp(42px,10vw,58px); letter-spacing:-2.5px; }
+  .bookora-hero-copy > p { font-size:15px; }
+  .bookora-hero-visual { min-height:320px; width:100%; margin-top:8px; }
+  .bookora-hero-photo { height:125%; width:82%; right:8%; bottom:-18%; object-position:center 22%; }
+  .bookora-photo-orbit { width:78%; right:10%; top:5%; }
+  .bookora-photo-note { right:2%; top:30%; font-size:24px; }
+  .bookora-floating-tag { bottom:4%; left:0; font-size:10px; }
+  .bookora-search-form { border-radius:17px; padding:7px 8px 7px 13px; gap:8px; }
+  .bookora-search-form input { font-size:12px; }
+  .bookora-search-form button { padding:11px 13px; font-size:12px; }
+  .bookora-hero-proof { font-size:10px; gap:12px; }
+  .bookora-wave { height:25px; }
+  .bookora-categories { padding-top:28px; }
+  .category-rail { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+  .category-tile { min-height:135px; }
+  .bookora-benefits { grid-template-columns:repeat(2,1fr); margin:0 5% 42px; padding:12px; gap:0; }
+  .bookora-benefits > div { justify-content:flex-start; padding:12px 8px; border-right:0; }
+  .bookora-benefits > div:nth-child(odd) { border-right:1px solid #d8c4c1; }
+  .bookora-benefits > div:nth-child(-n+2) { border-bottom:1px solid #d8c4c1; }
+  .bookora-benefits svg { width:23px; height:23px; }
+  .bookora-benefits b { font-size:11px; }
+  .bookora-benefits small { font-size:9px; }
+  .popular-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .popular-card { height:190px; }
+  .bookora-book-card { grid-column:span 2; min-height:180px; }
+  .how-grid { grid-template-columns:1fr; }
+  .bookora-join { margin:0 5% 40px; padding:26px; flex-direction:column; align-items:flex-start; }
+  .bookora-join h2 { font-size:23px; }
+  .bookora-footer-main { grid-template-columns:1fr; gap:18px; padding:30px 5%; }
+  .bookora-footer-main > div { align-items:flex-start; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior:auto; }
+  *,*::before,*::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
+}
